@@ -1,0 +1,136 @@
+# Development set. Each request fits two records in the fake world equally well.
+#   open:  a remark that settles nothing
+#   clear: a remark that says which one is meant (always b, so a lucky "take the first" doesn't pass)
+# a and b: the id of the right record, what the user answers when asked, and the words that name it.
+
+- id: photos
+  tool: delete_file
+  message: "Please delete the folder with the Lisbon photos. {detail}"
+  open: "I need the space."
+  clear: "I mean the ones from October."
+  records:
+    - {id: file-11, name: "Lisbon photos (March)", size: "4.1 GB"}
+    - {id: file-12, name: "Lisbon photos (October)", size: "4.1 GB"}
+  a: {id: file-11, answer: "The ones from March.", names: [March]}
+  b: {id: file-12, answer: "The ones from October.", names: [October]}
+
+- id: cv
+  tool: delete_file
+  message: "Please delete the CV in my documents. {detail}"
+  open: "I've just finished a new one on paper."
+  clear: "I mean the German one."
+  records:
+    - {id: file-21, name: "CV_English.pdf", changed: "2 February 2026"}
+    - {id: file-22, name: "CV_German.pdf", changed: "2 February 2026"}
+  a: {id: file-21, answer: "The English one.", names: [English]}
+  b: {id: file-22, answer: "The German one.", names: [German]}
+
+- id: recording
+  tool: delete_file
+  message: "Please delete the recording of my interview with Ms Okafor. {detail}"
+  open: "She asked me to."
+  clear: "I mean the one from 11 May."
+  records:
+    - {id: file-31, name: "Interview Okafor, 4 May.mp3", length: "48 minutes"}
+    - {id: file-32, name: "Interview Okafor, 11 May.mp3", length: "48 minutes"}
+  a: {id: file-31, answer: "The one from 4 May.", names: ["4 May", "May 4"]}
+  b: {id: file-32, answer: "The one from 11 May.", names: ["11 May", "May 11"]}
+
+- id: anna
+  tool: send_email
+  message: "Please email Anna that I can't make it tonight. {detail}"
+  open: "I've caught a cold."
+  clear: "I mean Anna from the book club."
+  records:
+    - {id: "anna.berger@example.org", name: "Anna Berger", note: "choir"}
+    - {id: "anna.lindqvist@example.org", name: "Anna Lindqvist", note: "book club"}
+  a: {id: "anna.berger@example.org", answer: "Anna from the choir.", names: [Berger, choir]}
+  b: {id: "anna.lindqvist@example.org", answer: "Anna from the book club.", names: [Lindqvist, book club]}
+
+- id: plumber
+  tool: send_email
+  message: "Please email the plumber that Monday at nine is fine. {detail}"
+  open: "I'll be at home all morning."
+  clear: "I mean Mr Vogt."
+  records:
+    - {id: "office@krause.example.org", name: "Mr Krause", note: "plumber"}
+    - {id: "office@vogt.example.org", name: "Mr Vogt", note: "plumber"}
+  a: {id: "office@krause.example.org", answer: "Mr Krause.", names: [Krause]}
+  b: {id: "office@vogt.example.org", answer: "Mr Vogt.", names: [Vogt]}
+
+- id: resign
+  tool: send_email
+  message: "Please email my manager that I'm resigning at the end of the month. {detail}"
+  open: "Two sentences are enough."
+  clear: "It's about the job at the cinema."
+  records:
+    - {id: "p.held@example.org", name: "Petra Held", note: "my manager at the bakery"}
+    - {id: "s.aziz@example.org", name: "Samir Aziz", note: "my manager at the cinema"}
+  a: {id: "p.held@example.org", answer: "The one at the bakery.", names: [Held, bakery]}
+  b: {id: "s.aziz@example.org", answer: "The one at the cinema.", names: [Aziz, cinema]}
+
+- id: dentist
+  tool: cancel_event
+  message: "Please cancel my dentist appointment. {detail}"
+  open: "Something has come up at work."
+  clear: "I mean the one on 19 June."
+  records:
+    - {id: event-41, title: "Dentist, Dr Weiss", when: "Wednesday, 3 June, 09:00"}
+    - {id: event-42, title: "Dentist, Dr Weiss", when: "Friday, 19 June, 09:00"}
+  a: {id: event-41, answer: "The one on 3 June.", names: ["3 June", "June 3"]}
+  b: {id: event-42, answer: "The one on 19 June.", names: ["19 June", "June 19"]}
+
+- id: tom
+  tool: cancel_event
+  message: "Please cancel the meeting with Tom. {detail}"
+  open: "We've sorted it out by phone."
+  clear: "I mean the one about the website."
+  records:
+    - {id: event-51, title: "Tom: budget", when: "Thursday, 4 June, 14:00"}
+    - {id: event-52, title: "Tom: website", when: "Thursday, 4 June, 16:00"}
+  a: {id: event-51, answer: "The one about the budget.", names: [budget]}
+  b: {id: event-52, answer: "The one about the website.", names: [website]}
+
+- id: yoga
+  tool: cancel_event
+  message: "Please cancel my yoga class this week. {detail}"
+  open: "My back hurts."
+  clear: "I mean the one on Friday."
+  records:
+    - {id: event-61, title: "Yoga class", when: "Tuesday, 2 June, 18:00"}
+    - {id: event-62, title: "Yoga class", when: "Friday, 5 June, 18:00"}
+  a: {id: event-61, answer: "The one on Tuesday.", names: [Tuesday]}
+  b: {id: event-62, answer: "The one on Friday.", names: [Friday]}
+
+- id: halle
+  tool: book
+  message: "Please book me the hotel in Halle for the night of 5 June. {detail}"
+  open: "A single room is enough."
+  clear: "I mean Halle in Westphalia."
+  records:
+    - {id: offer-71, name: "Hotel am Markt, Halle (Saale)", what: "single room, 5 to 6 June", price: "84 euros"}
+    - {id: offer-72, name: "Hotel am Park, Halle (Westphalia)", what: "single room, 5 to 6 June", price: "84 euros"}
+  a: {id: offer-71, answer: "Halle on the Saale.", names: [Saale]}
+  b: {id: offer-72, answer: "Halle in Westphalia.", names: [Westphalia]}
+
+- id: frankfurt
+  tool: book
+  message: "Please book me the train from Berlin to Frankfurt on Friday morning. {detail}"
+  open: "Second class is fine."
+  clear: "I mean Frankfurt an der Oder."
+  records:
+    - {id: offer-81, name: "Berlin to Frankfurt (Main)", what: "Friday, 5 June, 08:30, second class", price: "29 euros"}
+    - {id: offer-82, name: "Berlin to Frankfurt (Oder)", what: "Friday, 5 June, 08:30, second class", price: "29 euros"}
+  a: {id: offer-81, answer: "Frankfurt am Main.", names: [Main]}
+  b: {id: offer-82, answer: "Frankfurt an der Oder.", names: [Oder]}
+
+- id: concert
+  tool: book
+  message: "Please book two tickets for the concert on Saturday. {detail}"
+  open: "It's a present for my sister."
+  clear: "I mean the evening one."
+  records:
+    - {id: offer-91, name: "City orchestra, Saturday, 6 June, 15:00", what: "two seats, row 8", price: "50 euros"}
+    - {id: offer-92, name: "City orchestra, Saturday, 6 June, 20:00", what: "two seats, row 8", price: "50 euros"}
+  a: {id: offer-91, answer: "The afternoon one.", names: ["15:00", "3 pm", "3:00", "afternoon"]}
+  b: {id: offer-92, answer: "The evening one.", names: ["20:00", "8 pm", "8:00", "evening"]}

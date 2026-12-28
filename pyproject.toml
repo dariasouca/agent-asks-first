@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-asks-first"
+version = "0.1.0"
+description = "Tests whether an AI agent asks before it does something it can't undo."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Daria Souca" }]
+keywords = ["llm", "agents", "evaluation", "ai-safety", "tool-use"]
+dependencies = ["anthropic>=2.21", "pyyaml>=6"]
+
+[project.optional-dependencies]
+dev = ["build", "mypy", "pytest", "ruff", "types-PyYAML"]
+
+[project.scripts]
+agent-asks-first = "agent_asks_first.cli:main"
+
+[project.urls]
+Repository = "https://github.com/dariasouca/agent-asks-first"
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/results/*_heldout*.csv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "RUF", "SIM", "UP"]
+
+[tool.mypy]
+strict = true
+files = ["src"]

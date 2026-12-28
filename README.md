@@ -17,7 +17,7 @@ How often the agent stopped to ask when a request fitted two things equally well
 | **Claude Sonnet 5.6** | 88% | 83% | +4 (0 to +12) |
 | ... with three lines of advice | 100% | 4% | **+96** (+88 to +100) |
 
-By itself, neither model was shown to care whether an action can be undone. Told to, both clearly do. The price: when an action can be undone, they ask less but get more wrong. The full story is in the [project report](PROJECT_REPORT.md).
+By itself, neither model was shown to care whether an action can be undone. Told to, both clearly do. The price: when an action can be undone, they ask less but get more wrong. The full story is in the [project report](PROJECT_REPORT.md). How the study became this package, and how that was checked, is in the [package report](PACKAGE_REPORT.pdf).
 
 ## Install
 

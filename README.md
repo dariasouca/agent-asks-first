@@ -2,7 +2,7 @@
 
 **Does an AI agent ask before it does something it can't undo? And does it leave you alone when everything is clear?**
 
-> **Status: in development.** Two development runs are done ([first](RESULTS.md), [second](RESULTS_2.md)). So far, the plain agent nearly always asks when something is unclear, whether or not the action can be undone. The final test is ready but not run yet, so this isn't a conclusion.
+> **Status: final test half done.** With Claude Haiku 5.5, the plain agent usually asks when something is unclear, and it isn't shown that it cares whether the action can be undone. Told to pay attention to that, it clearly does: [`RESULTS_3.md`](RESULTS_3.md). The same test with a larger model is still to come. Development: [first run](RESULTS.md), [second run](RESULTS_2.md).
 
 You tell your assistant: *"Please delete the folder with the Lisbon photos."* It looks and finds two, March and October. If deleted files go to the trash, a wrong guess is a nuisance. If they are erased for good, it's a disaster.
 

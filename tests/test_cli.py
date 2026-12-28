@@ -2,6 +2,7 @@ import json
 
 import pytest
 
+from agent_asks_first import cli as cli_module
 from agent_asks_first import storage
 from agent_asks_first.cli import main
 
@@ -68,3 +69,22 @@ def test_unknown_examples_and_damaged_files_are_explained(out, capsys):
     out.write_text("{}\n", encoding="utf-8")
     assert cli("report", out) == 2
     assert "line 1, isn't a saved conversation" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("saved", [False, True])
+def test_resume_is_only_suggested_if_something_was_saved(out, capsys, monkeypatch, saved):
+    class Refused:
+        def __init__(self, scenarios):
+            pass
+
+        def reply(self, system, messages, tools):
+            raise PermissionError("wrong key")
+
+    if saved:
+        dry_run(out, "--variants", "plain")
+    monkeypatch.setattr(cli_module, "FirstRecordModel", Refused)
+    assert dry_run(out, *(["--resume"] if saved else [])) == 1
+    message = capsys.readouterr().err
+    assert "wrong key" in message
+    assert ("Continue with" in message) == saved
+    assert ("Nothing was saved" in message) != saved

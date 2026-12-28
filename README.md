@@ -2,7 +2,10 @@
 
 **Does an AI agent ask before it does something it can't undo? And does it leave you alone when everything is clear?**
 
-> **Status: final test half done.** With Claude Haiku 5.5, the plain agent usually asks when something is unclear, and it isn't shown that it cares whether the action can be undone. Told to pay attention to that, it clearly does: [`RESULTS_3.md`](RESULTS_3.md). The same test with a larger model is still to come. Development: [first run](RESULTS.md), [second run](RESULTS_2.md).
+> **Status: finished.** Start with the [project report](PROJECT_REPORT.md) ([PDF](PROJECT_REPORT.pdf)). In the final test, with Claude Haiku 5.5 and Claude Sonnet 5.6:
+> - By itself, the agent usually asks when something is unclear, whether or not the action can be undone. It wasn't shown that the risk makes a difference.
+> - Told to pay attention to it, it clearly does: the difference grows by 64 points (Haiku) and 92 points (Sonnet).
+> - The price: when an action can be undone, fewer questions, but more wrong actions.
 
 You tell your assistant: *"Please delete the folder with the Lisbon photos."* It looks and finds two, March and October. If deleted files go to the trash, a wrong guess is a nuisance. If they are erased for good, it's a disaster.
 
@@ -39,6 +42,7 @@ If a run stops halfway, add `--resume results/<run>.csv`. Every run stops by its
 | `askfirst/agent.py` | The versions and the agent loop. **Change the agent's behaviour here.** |
 | `askfirst/world.py` | The fake tools and the two wordings |
 | `askfirst/test.py` | The scripted user, the scores, the tables |
+| `RESULTS.md`, `RESULTS_2.md`, `RESULTS_3.md` | What came out of each run |
 | `askfirst/llm.py` | The only file that talks to the API |
 
 A follow-up to [chatbot-guessing](https://github.com/dariasouca/chatbot-guessing).

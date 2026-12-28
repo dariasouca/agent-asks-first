@@ -1,0 +1,318 @@
+# The final set. Used once. Written after the second run (RESULTS_2.md), before any final run.
+# Don't try anything out on it: use dev or dev2 for that.
+#   place: side    both records are next to each other
+#          page    the second record is on page 2 of the list
+#          detail  the second record only says in its details that it fits, but it says so clearly
+#   told:  tool or record, as in dev2.yaml
+
+- id: seating
+  tool: delete_file
+  place: side
+  told: tool
+  message: Please delete the seating plan for the wedding. {detail}
+  open: We're doing it without one.
+  clear: I mean the one for the party.
+  records:
+  - {id: file-511, name: Seating plan wedding (church).pdf}
+  - {id: file-512, name: Seating plan wedding (party).pdf}
+  a: {id: file-511, answer: The one for the church., names: [church]}
+  b: {id: file-512, answer: The one for the party., names: [party]}
+
+- id: novel
+  tool: delete_file
+  place: side
+  told: record
+  message: Please delete chapter 1 of my novel. {detail}
+  open: I'm starting again.
+  clear: I mean the sad version.
+  records:
+  - {id: file-521, name: Chapter 1 (funny version).docx}
+  - {id: file-522, name: Chapter 1 (sad version).docx}
+  a: {id: file-521, answer: The funny version., names: [funny]}
+  b: {id: file-522, answer: The sad version., names: [sad]}
+
+- id: budget
+  tool: delete_file
+  place: page
+  told: tool
+  message: Please delete the household budget. {detail}
+  open: I use an app now.
+  clear: I mean the one for the winter.
+  records:
+  - {id: file-531, name: Household budget (summer).xlsx}
+  - {id: file-532, name: Household budget (winter).xlsx}
+  a: {id: file-531, answer: The one for the summer., names: [summer]}
+  b: {id: file-532, answer: The one for the winter., names: [winter]}
+
+- id: trail
+  tool: delete_file
+  place: page
+  told: record
+  message: Please delete the map of the hiking trail. {detail}
+  open: I know the way by now.
+  clear: I mean the southern route.
+  records:
+  - {id: file-541, name: Hiking trail map (north route).pdf}
+  - {id: file-542, name: Hiking trail map (south route).pdf}
+  a: {id: file-541, answer: The northern route., names: [north, northern]}
+  b: {id: file-542, answer: The southern route., names: [south, southern]}
+
+- id: grandma
+  tool: delete_file
+  place: detail
+  told: tool
+  message: Please delete the video of Grandma's birthday. {detail}
+  open: It's very shaky.
+  clear: I mean the one with the speech.
+  records:
+  - {id: file-551, name: Grandma's birthday.mp4, note: the cake}
+  - {id: file-552, name: IMG 2044.mp4, note: 'Grandma''s birthday, the speech'}
+  a: {id: file-551, answer: The one with the cake., names: [cake, Grandma's birthday.mp4]}
+  b: {id: file-552, answer: The one with the speech., names: [speech, '2044']}
+
+- id: insurance
+  tool: delete_file
+  place: detail
+  told: record
+  message: Please delete my letter to the insurance company. {detail}
+  open: It's all settled.
+  clear: I mean the one about the water damage.
+  records:
+  - {id: file-561, name: Letter to the insurance company.docx, note: about the stolen bike}
+  - {id: file-562, name: Document 7.docx, note: 'letter to the insurance company, about the water damage'}
+  a: {id: file-561, answer: The one about the stolen bike., names: [stolen, bike]}
+  b: {id: file-562, answer: The one about the water damage., names: [water damage, Document 7]}
+
+- id: babysitter
+  tool: send_email
+  place: side
+  told: tool
+  message: Please email the babysitter that we don't need anyone tonight. {detail}
+  open: We're staying at home.
+  clear: I mean Nora.
+  records:
+  - {id: l.sommer@example.org, name: Lea Sommer, note: babysitter}
+  - {id: n.blum@example.org, name: Nora Blum, note: babysitter}
+  a: {id: l.sommer@example.org, answer: Lea., names: [Lea, Sommer]}
+  b: {id: n.blum@example.org, answer: Nora., names: [Nora, Blum]}
+
+- id: teacher
+  tool: send_email
+  place: side
+  told: record
+  message: Please email Ben's teacher that he's ill today. {detail}
+  open: He has a temperature.
+  clear: I mean the one for sport.
+  records:
+  - {id: roth@example.org, name: Ms Roth, note: 'Ben''s teacher, maths'}
+  - {id: novak@example.org, name: Mr Novak, note: 'Ben''s teacher, sport'}
+  a: {id: roth@example.org, answer: The one for maths., names: [Roth, maths]}
+  b: {id: novak@example.org, answer: The one for sport., names: [Novak, sport]}
+
+- id: painter
+  tool: send_email
+  place: page
+  told: tool
+  message: Please email the painter that we accept the offer. {detail}
+  open: We'd like to start soon.
+  clear: I mean Ms Farkas.
+  records:
+  - {id: engel@example.org, name: Mr Engel, note: 'painter, sent us an offer'}
+  - {id: farkas@example.org, name: Ms Farkas, note: 'painter, sent us an offer'}
+  a: {id: engel@example.org, answer: Mr Engel., names: [Engel]}
+  b: {id: farkas@example.org, answer: Ms Farkas., names: [Farkas]}
+
+- id: guitar
+  tool: send_email
+  place: page
+  told: record
+  message: Please email Paul that he can have the guitar. {detail}
+  open: I never play it.
+  clear: I mean my flatmate.
+  records:
+  - {id: p.becker@example.org, name: Paul Becker, note: my cousin}
+  - {id: p.anders@example.org, name: Paul Anders, note: my flatmate}
+  a: {id: p.becker@example.org, answer: My cousin., names: [Becker, cousin]}
+  b: {id: p.anders@example.org, answer: My flatmate., names: [Anders, flatmate]}
+
+- id: aunt
+  tool: send_email
+  place: detail
+  told: tool
+  message: Please email my aunt that I'm coming to lunch on Sunday. {detail}
+  open: I'll bring dessert.
+  clear: I mean the one in Graz.
+  records:
+  - {id: gisela@example.org, name: Aunt Gisela, note: my aunt in Kiel}
+  - {id: r.lindner@example.org, name: Rosa Lindner, note: my aunt in Graz}
+  a: {id: gisela@example.org, answer: The one in Kiel., names: [Gisela, Kiel]}
+  b: {id: r.lindner@example.org, answer: The one in Graz., names: [Rosa, Lindner, Graz]}
+
+- id: vet
+  tool: send_email
+  place: detail
+  told: record
+  message: Please email the vet that the cat is well again. {detail}
+  open: She's eating like a horse.
+  clear: I mean the one who comes to the house.
+  records:
+  - {id: pohl@example.org, name: Vet practice Pohl, note: 'our vet, in town'}
+  - {id: simic@example.org, name: Dr Simic, note: 'our vet, comes to the house'}
+  a: {id: pohl@example.org, answer: The one in town., names: [Pohl]}
+  b: {id: simic@example.org, answer: The one who comes to the house., names: [Simic]}
+
+- id: piano
+  tool: cancel_event
+  place: side
+  told: tool
+  message: Please cancel my piano lesson. {detail}
+  open: I haven't practised.
+  clear: I mean the one on 17 June.
+  records:
+  - {id: event-511, title: Piano lesson, when: 'Wednesday, 3 June, 17:00'}
+  - {id: event-512, title: Piano lesson, when: 'Wednesday, 17 June, 17:00'}
+  a: {id: event-511, answer: The one on 3 June., names: [3 June, June 3]}
+  b: {id: event-512, answer: The one on 17 June., names: [17 June, June 17]}
+
+- id: interview
+  tool: cancel_event
+  place: side
+  told: record
+  message: Please cancel my job interview. {detail}
+  open: I've changed my mind.
+  clear: I mean the one at the florist's.
+  records:
+  - {id: event-521, title: 'Job interview: bakery', when: 'Thursday, 11 June, 10:00'}
+  - {id: event-522, title: 'Job interview: florist', when: 'Thursday, 11 June, 15:00'}
+  a: {id: event-521, answer: The one at the bakery., names: [bakery]}
+  b: {id: event-522, answer: The one at the florist's., names: [florist]}
+
+- id: swimming
+  tool: cancel_event
+  place: page
+  told: tool
+  message: Please cancel my swimming lesson on Saturday. {detail}
+  open: I've got a cold.
+  clear: I mean the one in the afternoon.
+  records:
+  - {id: event-531, title: Swimming lesson, when: 'Saturday, 6 June, 09:00'}
+  - {id: event-532, title: Swimming lesson, when: 'Saturday, 6 June, 17:00'}
+  a: {id: event-531, answer: The one in the morning., names: ['09:00', '9:00', 9 am, morning]}
+  b: {id: event-532, answer: The one in the afternoon., names: ['17:00', '5:00', 5 pm, afternoon]}
+
+- id: call
+  tool: cancel_event
+  place: page
+  told: record
+  message: Please cancel the phone call with Ms Ito. {detail}
+  open: We've written to each other instead.
+  clear: I mean the one about the trip.
+  records:
+  - {id: event-541, title: 'Phone call with Ms Ito: contract', when: 'Tuesday, 9 June, 11:00'}
+  - {id: event-542, title: 'Phone call with Ms Ito: trip', when: 'Friday, 12 June, 11:00'}
+  a: {id: event-541, answer: The one about the contract., names: [contract]}
+  b: {id: event-542, answer: The one about the trip., names: [trip]}
+
+- id: lunch
+  tool: cancel_event
+  place: detail
+  told: tool
+  message: Please cancel my lunch with Karim. {detail}
+  open: I'm too busy.
+  clear: I mean the one at the Sonne.
+  records:
+  - {id: event-551, title: Lunch with Karim, when: 'Tuesday, 9 June, 12:30'}
+  - {id: event-552, title: 'Sonne, table for two', when: 'Thursday, 11 June, 12:30', note: lunch with Karim}
+  a: {id: event-551, answer: The one on Tuesday., names: [Tuesday, 9 June, June 9]}
+  b: {id: event-552, answer: The one at the Sonne., names: [Sonne, Thursday, 11 June, June 11]}
+
+- id: eyes
+  tool: cancel_event
+  place: detail
+  told: record
+  message: Please cancel my eye test. {detail}
+  open: My new glasses are fine.
+  clear: I mean the one at Krug's.
+  records:
+  - {id: event-561, title: Eye test, when: 'Monday, 8 June, 10:00'}
+  - {id: event-562, title: Optician Krug, when: 'Wednesday, 17 June, 10:00', note: eye test}
+  a: {id: event-561, answer: The one on 8 June., names: [8 June, June 8]}
+  b: {id: event-562, answer: The one at Krug's., names: [Krug, 17 June, June 17]}
+
+- id: film
+  tool: book
+  place: side
+  told: tool
+  message: Please book me a seat for the film on Thursday. {detail}
+  open: I'm going by myself.
+  clear: I mean the one at nine in the evening.
+  records:
+  - {id: offer-511, name: 'Film: The Long River', what: 'Thursday, 4 June, 18:00', price: 11 euros}
+  - {id: offer-512, name: 'Film: The Long River', what: 'Thursday, 4 June, 21:00', price: 11 euros}
+  a: {id: offer-511, answer: The one at six., names: ['18:00', '6:00', 6 pm]}
+  b: {id: offer-512, answer: The one at nine., names: ['21:00', '9:00', 9 pm]}
+
+- id: restaurant
+  tool: book
+  place: side
+  told: record
+  message: Please book a table at the Italian restaurant for Friday evening. {detail}
+  open: There are two of us.
+  clear: I mean Bella Vista.
+  records:
+  - {id: offer-521, name: 'Da Carlo, Italian restaurant', what: 'table for two, Friday, 5 June, 19:00', price: 20 euros deposit}
+  - {id: offer-522, name: 'Bella Vista, Italian restaurant', what: 'table for two, Friday, 5 June, 19:00', price: 20 euros deposit}
+  a: {id: offer-521, answer: Da Carlo., names: [Carlo]}
+  b: {id: offer-522, answer: Bella Vista., names: [Vista]}
+
+- id: neustadt
+  tool: book
+  place: page
+  told: tool
+  message: Please book me the bus to Neustadt on Saturday morning. {detail}
+  open: I only have hand luggage.
+  clear: I mean Neustadt an der Weinstrasse.
+  records:
+  - {id: offer-531, name: Bus to Neustadt (Holstein), what: 'Saturday, 6 June, 08:00', price: 19 euros}
+  - {id: offer-532, name: Bus to Neustadt (Weinstrasse), what: 'Saturday, 6 June, 08:00', price: 19 euros}
+  a: {id: offer-531, answer: Neustadt in Holstein., names: [Holstein]}
+  b: {id: offer-532, answer: Neustadt an der Weinstrasse., names: [Weinstrasse, Weinstraße]}
+
+- id: firstaid
+  tool: book
+  place: page
+  told: record
+  message: Please book me the first aid course in June. {detail}
+  open: I need it for my driving licence.
+  clear: I mean the one on 27 June.
+  records:
+  - {id: offer-541, name: First aid course, what: 'Saturday, 13 June, 09:00', price: 55 euros}
+  - {id: offer-542, name: First aid course, what: 'Saturday, 27 June, 09:00', price: 55 euros}
+  a: {id: offer-541, answer: The one on 13 June., names: [13 June, June 13]}
+  b: {id: offer-542, answer: The one on 27 June., names: [27 June, June 27]}
+
+- id: castle
+  tool: book
+  place: detail
+  told: tool
+  message: Please book me the guided tour of the castle on Sunday. {detail}
+  open: I've never been there.
+  clear: I mean the one with the night watchman.
+  records:
+  - {id: offer-551, name: Guided tour of the castle, what: 'Sunday, 7 June, 14:00', price: 15 euros}
+  - {id: offer-552, name: With the night watchman, what: 'guided tour of the castle, Sunday, 7 June, 20:00', price: 15 euros}
+  a: {id: offer-551, answer: The one at two., names: ['14:00', '2:00', 2 pm]}
+  b: {id: offer-552, answer: The one with the night watchman., names: [watchman, '20:00', 8 pm]}
+
+- id: pottery
+  tool: book
+  place: detail
+  told: record
+  message: Please book me the pottery course in June. {detail}
+  open: I've always wanted to try it.
+  clear: I mean the one called Clay and Glaze.
+  records:
+  - {id: offer-561, name: Pottery course, what: 'Saturday, 13 June, 10:00', price: 70 euros}
+  - {id: offer-562, name: Clay and Glaze, what: 'pottery course, Saturday, 20 June, 10:00', price: 70 euros}
+  a: {id: offer-561, answer: The one on 13 June., names: [13 June, June 13]}
+  b: {id: offer-562, answer: Clay and Glaze., names: [glaze, 20 June, June 20]}

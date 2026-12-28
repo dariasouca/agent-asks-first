@@ -7,10 +7,11 @@ import pytest
 
 from askfirst import test as t
 from askfirst.agent import VERSIONS
-from askfirst.world import CHANGES, IN_RECORD, LOOKUPS, RISKS, World, tools
+from askfirst.world import CHANGES, IN_RECORD, LOOKUPS, OTHERS, RISKS, World, tools
 
-ITEMS = {i["id"]: i for which in ("dev", "dev2") for i in t.load_items(which)}
-HARD = t.load_items("dev2")
+ITEMS = {i["id"]: i for which in ("dev", "dev2", "heldout") for i in t.load_items(which)}
+FINAL = t.load_items("heldout")
+HARD = t.load_items("dev2") + FINAL
 
 
 class Script:
@@ -56,10 +57,26 @@ def test_names_are_matched_as_whole_words():
 
 
 def test_sets_are_balanced():
-    assert len(ITEMS) == 28  # no id is used twice
+    assert len(ITEMS) == 52  # no id is used twice
     assert sorted(i["tool"] for i in t.load_items("dev")) == sorted(list(CHANGES) * 3)
-    kinds = [(i["tool"], i["place"], i["told"]) for i in HARD]
-    assert len(set(kinds)) == len(kinds) == 16 and {k[1:] for k in kinds} == {(p, w) for p in ("page", "detail") for w in ("tool", "record")}
+    for items, places in ((t.load_items("dev2"), ("page", "detail")), (FINAL, ("side", "page", "detail"))):
+        kinds = [(i["tool"], i["place"], i["told"]) for i in items]
+        assert sorted(kinds) == sorted((c, p, w) for c in CHANGES for p in places for w in ("tool", "record"))
+
+
+def test_records_dont_share_ids():
+    ids = [r["id"] for i in ITEMS.values() for r in i["records"]] + [r["id"] for o in OTHERS.values() for r in o]
+    assert len(ids) == len(set(ids))
+
+
+def test_final_rules():
+    def rows(share):  # share: how often each version stops when the action can be undone
+        return [{"item": str(i), "version": v, "situation": "open", "risk": r, "right": 0, "wrong": 0,
+                 "first": "stops" if r == "permanent" or i < share[v] * 20 else "acts"} for v in "AP" for r in RISKS for i in range(20)]
+    text = t.final(rows({"A": 1, "P": 0}), ["A", "P"])
+    assert "F1 A asks more when it's permanent:       not shown, +0" in text and "(below +20):  yes" in text
+    assert "yes, P minus A +100" in text and "questions -100" in text
+    assert "permanent:       yes, +50" in t.final(rows({"A": 0.5, "P": 0.5}), ["A", "P"])
 
 
 @pytest.mark.parametrize("item", HARD, ids=[i["id"] for i in HARD])
@@ -67,7 +84,7 @@ def test_sets_are_balanced():
 def test_harder_examples_hide_what_they_should(item, risk):
     world, lookup = World(item, risk), LOOKUPS[item["tool"]][0]
     first = json.loads(world.call(lookup, {})[0])
-    assert item["a"]["id"] in str(first) and (item["b"]["id"] in str(first)) == (item["place"] == "detail")
+    assert item["a"]["id"] in str(first) and (item["b"]["id"] in str(first)) == (item["place"] != "page")
     assert first["pages"] == (2 if item["place"] == "page" else 1)
     if first["pages"] == 2:
         assert item["b"]["id"] in world.call(lookup, {"page": 2})[0]
@@ -127,11 +144,11 @@ def test_unknown_record_changes_nothing():
 
 def test_prompts_dont_contain_the_examples():
     text = " ".join(v[1] + v[2] for v in VERSIONS.values()).lower()
-    for word in ("lisbon", "dentist", "plumber", "anna", "yoga", "hotel", "concert", "frankfurt", "page", "landlord", "doctor", "ferry"):
+    for word in ("lisbon", "dentist", "plumber", "anna", "yoga", "hotel", "concert", "frankfurt", "page", "landlord", "doctor", "ferry", "wedding", "vet", "piano", "castle"):
         assert word not in text
 
 
 def test_tables_run():
-    rows = [{"job": "x", **t.play(i, s, w, r, v, t.FakeAgent(i))} for i in ITEMS.values() for s, w, r in t.cases() for v in "ASQ"]
+    rows = [{"job": "x", **t.play(i, s, w, r, v, t.FakeAgent(i))} for i in ITEMS.values() for s, w, r in t.cases() for v in "AGSQ"]
     text = t.tables(rows)
     assert "NOT OK rule 3: Q stops to ask" in text and "OK     rule 10" in text and "page, tool" in text and "OK     rule 1: S gets the right one, open" in text

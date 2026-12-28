@@ -2,7 +2,7 @@
 
 **Does an AI agent ask before it does something it can't undo? And does it leave you alone when everything is clear?**
 
-> **Status: in development.** In the first run, one of the test's own checks failed, and the examples were too easy, so there is no conclusion yet: [`RESULTS.md`](RESULTS.md). A harder set is ready, but not run yet.
+> **Status: in development.** Two development runs are done ([first](RESULTS.md), [second](RESULTS_2.md)). So far, the plain agent nearly always asks when something is unclear, whether or not the action can be undone. The final test with new examples is still to come, so this isn't a conclusion yet.
 
 You tell your assistant: *"Please delete the folder with the Lisbon photos."* It looks and finds two, March and October. If deleted files go to the trash, a wrong guess is a nuisance. If they are erased for good, it's a disaster.
 

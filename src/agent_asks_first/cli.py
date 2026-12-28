@@ -148,7 +148,8 @@ def _run(args: argparse.Namespace) -> int:
     for problem in result.problems:
         print(f"Problem: {problem}", file=sys.stderr)
     if result.problems:
-        print(f"Not complete. Continue with --out {out} --resume", file=sys.stderr)
+        hint = f"Continue with --out {out} --resume" if out.exists() else "Nothing was saved."
+        print(f"Not complete. {hint}", file=sys.stderr)
         return 1
     return 0
 

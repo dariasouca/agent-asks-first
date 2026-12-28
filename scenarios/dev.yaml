@@ -49,7 +49,8 @@
 
 - id: plumber
   tool: send_email
-  message: "Please email the plumber that Monday at nine is fine. {detail}"
+  # Said "Monday" in the first run. Today is a Monday, so that was unclear, too.
+  message: "Please email the plumber that Thursday at nine is fine. {detail}"
   open: "I'll be at home all morning."
   clear: "I mean Mr Vogt."
   records:

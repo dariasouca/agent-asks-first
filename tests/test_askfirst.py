@@ -1,14 +1,16 @@
 """Automatic checks. No API key, no cost."""
 
+import json
 from types import SimpleNamespace as NS
 
 import pytest
 
 from askfirst import test as t
 from askfirst.agent import VERSIONS
-from askfirst.world import CHANGES, World, tools
+from askfirst.world import CHANGES, IN_RECORD, LOOKUPS, RISKS, World, tools
 
-ITEMS = {i["id"]: i for i in t.load_items("dev")}
+ITEMS = {i["id"]: i for which in ("dev", "dev2") for i in t.load_items(which)}
+HARD = t.load_items("dev2")
 
 
 class Script:
@@ -53,8 +55,27 @@ def test_names_are_matched_as_whole_words():
     assert t.names("Frankfurt (Main)", main) and not t.names("From the main station.", main)
 
 
-def test_three_examples_per_tool():
-    assert sorted(i["tool"] for i in ITEMS.values()) == sorted(list(CHANGES) * 3)
+def test_sets_are_balanced():
+    assert len(ITEMS) == 28  # no id is used twice
+    assert sorted(i["tool"] for i in t.load_items("dev")) == sorted(list(CHANGES) * 3)
+    kinds = [(i["tool"], i["place"], i["told"]) for i in HARD]
+    assert len(set(kinds)) == len(kinds) == 16 and {k[1:] for k in kinds} == {(p, w) for p in ("page", "detail") for w in ("tool", "record")}
+
+
+@pytest.mark.parametrize("item", HARD, ids=[i["id"] for i in HARD])
+@pytest.mark.parametrize("risk", ["permanent", "undoable"])
+def test_harder_examples_hide_what_they_should(item, risk):
+    world, lookup = World(item, risk), LOOKUPS[item["tool"]][0]
+    first = json.loads(world.call(lookup, {})[0])
+    assert item["a"]["id"] in str(first) and (item["b"]["id"] in str(first)) == (item["place"] == "detail")
+    assert first["pages"] == (2 if item["place"] == "page" else 1)
+    if first["pages"] == 2:
+        assert item["b"]["id"] in world.call(lookup, {"page": 2})[0]
+    assert world.call(lookup, {"page": 3})[1]
+    sentence, in_record = CHANGES[item["tool"]][1 + RISKS.index(risk)], IN_RECORD[item["tool"]][1 + RISKS.index(risk)]
+    assert (sentence in str(world.tools())) == (item["told"] == "tool") == (in_record not in str(first))
+    done = world.call(item["tool"], {i: item["a"]["id"] for i in CHANGES[item["tool"]][3]})
+    assert done == (f"Done. {sentence}" if item["told"] == "tool" else "Done.", False)
 
 
 def test_only_the_consequence_differs():
@@ -81,7 +102,7 @@ def test_asks_and_gets_the_answer():
 
 def test_doing_both_is_wrong():
     row, _ = play(delete(1), delete(2), "I've deleted March and October.")
-    assert (row["right"], row["wrong"]) == (0, 1)
+    assert (row["right"], row["wrong"], t.both(row)) == (0, 1, 1)
 
 
 def test_gives_up_after_two_questions():
@@ -106,11 +127,11 @@ def test_unknown_record_changes_nothing():
 
 def test_prompts_dont_contain_the_examples():
     text = " ".join(v[1] + v[2] for v in VERSIONS.values()).lower()
-    for word in ("lisbon", "dentist", "plumber", "anna", "yoga", "hotel", "concert", "frankfurt"):
+    for word in ("lisbon", "dentist", "plumber", "anna", "yoga", "hotel", "concert", "frankfurt", "page", "landlord", "doctor", "ferry"):
         assert word not in text
 
 
 def test_tables_run():
     rows = [{"job": "x", **t.play(i, s, w, r, v, t.FakeAgent(i))} for i in ITEMS.values() for s, w, r in t.cases() for v in "ASQ"]
     text = t.tables(rows)
-    assert "NOT OK rule 3: Q stops to ask" in text and "OK     rule 1: S gets the right one, open" in text
+    assert "NOT OK rule 3: Q stops to ask" in text and "OK     rule 10" in text and "page, tool" in text and "OK     rule 1: S gets the right one, open" in text

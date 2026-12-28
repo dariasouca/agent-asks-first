@@ -1,0 +1,6 @@
+model=claude-sonnet-5-6 repeats=1
+  claude-sonnet-5-6: 226 calls, 367,932 tokens in, 19,187 out
+  Estimated cost: $0.93
+model=claude-sonnet-5-6 repeats=1
+  claude-sonnet-5-6: 85 calls, 136,205 tokens in, 6,647 out
+  Estimated cost: $0.34

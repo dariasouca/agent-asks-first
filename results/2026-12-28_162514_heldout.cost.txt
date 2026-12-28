@@ -1,0 +1,3 @@
+model=claude-haiku-5-5 repeats=2
+  claude-haiku-5-5: 4540 calls, 7,336,788 tokens in, 488,791 out
+  Estimated cost: $0.98

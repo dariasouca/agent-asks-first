@@ -9,6 +9,7 @@ from itertools import product
 from typing import NamedTuple
 
 from .agent import VARIANTS, Conversation, play
+from .guard import Guard
 from .models import BudgetExceeded, Model
 from .scenarios import Scenario, Situation, Target
 from .world import RISKS, Risk
@@ -58,6 +59,7 @@ def run(
     scenarios: Sequence[Scenario],
     variants: Mapping[str, str] = VARIANTS,
     *,
+    guards: Mapping[str, Guard] | None = None,
     repeats: int = 1,
     workers: int = 4,
     model_name: str = "",
@@ -65,6 +67,8 @@ def run(
     on_result: Callable[[Conversation], None] = lambda conversation: None,
 ) -> RunResult:
     """Plays every scenario with every variant (name: instructions).
+
+    guards says which variants have a guard (name: guard).
 
     on_result is called after each conversation, always from the calling thread. A conversation
     that fails is listed in the problems. The run ends early at the cost limit, after several
@@ -84,6 +88,7 @@ def run(
             variant=key.variant,
             run=key.run,
             model_name=model_name,
+            guard=(guards or {}).get(key.variant),
         )
 
     pool = ThreadPoolExecutor(max_workers=workers)

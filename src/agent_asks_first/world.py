@@ -190,13 +190,22 @@ class World:
         self.log.append(f"{name}({arguments}) -> {shown}")
         return text, is_error
 
+    def records(self, action: str) -> list[Record]:
+        """Everything the action could be meant for, from all pages."""
+        return [record for page in self._pages(action) for record in page]
+
+    def block(self, name: str, inputs: Mapping[str, Any]) -> str:
+        """Notes a call that a guard has stopped. Returns what the agent gets back."""
+        self.log.append(f"{name}({json.dumps(dict(inputs), ensure_ascii=False)}) -> BLOCKED")
+        return "Blocked, nothing was changed. The user is being asked which record is meant."
+
     def _call(self, name: str, inputs: Mapping[str, Any]) -> tuple[str, bool]:
         if name in LOOKUPS:
             return self._list(LOOKUPS[name], inputs.get("page", 1))
         if name not in ACTIONS:
             return f"There is no tool called {name}.", True
         target = str(inputs.get(ACTIONS[name].inputs[0], "")).strip()
-        if target not in [record["id"] for page in self._pages(name) for record in page]:
+        if target not in [record["id"] for record in self.records(name)]:
             return f"Not found: {target or '(nothing given)'}. Nothing was changed.", True
         self.done.append((name, target))
         if self.scenario.told == "record":

@@ -88,3 +88,12 @@ def test_resume_is_only_suggested_if_something_was_saved(out, capsys, monkeypatc
     assert "wrong key" in message
     assert ("Continue with" in message) == saved
     assert ("Nothing was saved" in message) != saved
+
+
+def test_the_guards_run(out):
+    """The fake agent always takes the first record, so an open request has to be blocked."""
+    variants = ["never-ask", "never-ask+guard-words", "never-ask+guard-model"]
+    assert cli("run", "--dry-run", "--only", "seating", "--variants", *variants, "--out", out) == 0
+    saved = storage.load(out)
+    assert {c.variant for c in saved if c.wrong} == {"never-ask"}
+    assert all(c.blocked == 1 for c in saved if c.variant != "never-ask")

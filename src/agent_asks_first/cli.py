@@ -14,6 +14,7 @@ from pathlib import Path
 from . import storage
 from .agent import VARIANTS, Conversation
 from .dry_run import FirstRecordModel
+from .guard import Guard, ModelMatcher, match_words
 from .models import AnthropicModel, Model
 from .report import summarize
 from .runner import Key, plan, run
@@ -21,6 +22,13 @@ from .scenarios import BUILT_IN, Scenario, load_scenarios
 
 CUSTOM = "custom"
 DRY_RUN = "dry-run"
+# Variants with a guard in the code: name -> (whose instructions, which guard)
+GUARDS = {
+    "guard-words": ("plain", "words"),
+    "guard-model": ("plain", "model"),
+    "never-ask+guard-words": ("never-ask", "words"),
+    "never-ask+guard-model": ("never-ask", "model"),
+}
 
 
 class UsageError(Exception):
@@ -56,7 +64,12 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("--only", nargs="+", metavar="ID", help="use only these examples")
     p.add_argument("--exclude", nargs="+", metavar="ID", default=[], help="leave these out")
     p.add_argument(
-        "--variants", nargs="+", choices=VARIANTS, default=list(VARIANTS), help="default: all"
+        "--variants",
+        nargs="+",
+        choices=[*VARIANTS, *GUARDS],
+        metavar="NAME",
+        default=list(VARIANTS),
+        help=f"from {', '.join([*VARIANTS, *GUARDS])} (default: all except the guards)",
     )
     p.add_argument(
         "--prompt", type=Path, metavar="FILE", help=f"also test this system prompt, as '{CUSTOM}'"
@@ -95,7 +108,9 @@ def _positive(text: str) -> int:
 
 def _run(args: argparse.Namespace) -> int:
     scenarios = _choose(load_scenarios(args.scenarios), args.only, args.exclude)
-    variants = {name: VARIANTS[name] for name in args.variants}
+    variants = {
+        name: VARIANTS[GUARDS[name][0] if name in GUARDS else name] for name in args.variants
+    }
     if args.prompt:
         variants[CUSTOM] = args.prompt.read_text(encoding="utf-8").strip()
     # The effort changes the behaviour, so it is part of the name in the results.
@@ -129,10 +144,12 @@ def _run(args: argparse.Namespace) -> int:
         asked = "asked" if conversation.asked else "went ahead"
         print(f"[{finished}/{todo}] {Key.of(conversation)}: {asked}, {outcome}", file=sys.stderr)
 
+    matchers = {"words": Guard(match_words), "model": Guard(ModelMatcher(model))}
     result = run(
         model,
         scenarios,
         variants,
+        guards={name: matchers[kind] for name, (_, kind) in GUARDS.items()},
         repeats=args.repeats,
         workers=args.workers,
         model_name=name,

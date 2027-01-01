@@ -71,10 +71,10 @@ A prompt can be ignored, code can't. `Guard` blocks a delete, email, cancellatio
 ```python
 from agent_asks_first import Guard, match_words
 
-guard = Guard(match_words)        # or Guard(ModelMatcher(model)), which also understands synonyms
+guard = Guard(match_words)  # or Guard(ModelMatcher(model)), which also understands synonyms
 question = guard.question(target_id, everything_the_user_said, all_records)
 if question is None:
-    ...                           # go ahead
+    ...  # go ahead
 ```
 
 Of the 272 wrong actions in the final runs of the study, the word guard would have stopped all. It knows no synonyms, so it can let a wrong one through when names differ. Details, limits and the variants to test it: [`GUARD.md`](GUARD.md).

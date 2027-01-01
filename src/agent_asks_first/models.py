@@ -103,16 +103,17 @@ class AnthropicModel:
 
     def reply(self, system: str, messages: Sequence[Message], tools: Sequence[Tool]) -> Reply:
         options: dict[str, Any] = {"output_config": {"effort": self.effort}} if self.effort else {}
+        if tools:
+            options["tools"] = [
+                {"name": t.name, "description": t.description, "input_schema": t.parameters}
+                for t in tools
+            ]
         # No fallback model on purpose: every reply has to come from the model being tested.
         response = self._client.messages.create(
             model=self.name,
             max_tokens=8000,
             system=system,
             messages=[_to_api(message) for message in messages],
-            tools=[
-                {"name": t.name, "description": t.description, "input_schema": t.parameters}
-                for t in tools
-            ],
             **options,
         )
         self._charge(response.usage)
@@ -142,7 +143,8 @@ def _to_api(message: Message) -> dict[str, Any]:
             return {"role": "user", "content": text}
         case Reply():
             # Sent back unchanged, because the API wants its thinking blocks back.
-            return {"role": "assistant", "content": message.raw}
+            # A question from a guard has none: the program wrote it, not the model.
+            return {"role": "assistant", "content": message.raw or message.text}
         case ToolResults(results):
             content = [
                 {

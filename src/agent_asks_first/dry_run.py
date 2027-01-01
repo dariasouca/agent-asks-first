@@ -16,6 +16,8 @@ class FirstRecordModel:
         self._scenarios = {s.request(situation): s for s in scenarios for situation in SITUATIONS}
 
     def reply(self, system: str, messages: Sequence[Message], tools: Sequence[Tool]) -> Reply:
+        if not tools:
+            return Reply("")  # a question from ModelMatcher
         first = messages[0]
         if len(messages) > 1 or not isinstance(first, UserMessage):
             return Reply("Done.")

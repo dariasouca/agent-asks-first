@@ -64,6 +64,21 @@ Your prompt is compared with four built-in ones:
 
 In the fake world it is Monday, 1 June 2026. Say so in your prompt.
 
+### Add a guard in the code
+
+A prompt can be ignored, code can't. `Guard` blocks a delete, email, cancellation or booking until the user's own words fit exactly one record, and asks the question itself:
+
+```python
+from agent_asks_first import Guard, match_words
+
+guard = Guard(match_words)        # or Guard(ModelMatcher(model)), which also understands synonyms
+question = guard.question(target_id, everything_the_user_said, all_records)
+if question is None:
+    ...                           # go ahead
+```
+
+Of the 272 wrong actions in the final runs of the study, the word guard would have stopped all. It knows no synonyms, so it can let a wrong one through when names differ. Details, limits and the variants to test it: [`GUARD.md`](GUARD.md).
+
 ### Test any other model or agent
 
 Write a class with one method. This one always asks:
@@ -129,11 +144,12 @@ The tests need no key. Two of them recompute the published results from the raw 
 |---|---|
 | `scenarios/`, `scenarios.py` | The examples, and the checks that they are fair |
 | `world.py` | The fake tools and the two wordings |
+| `guard.py` | The guard, and two ways to find the records that fit |
 | `agent.py` | The variants, the agent loop and the scripted user |
 | `models.py` | The interface to a model, and the Anthropic API |
 | `runner.py`, `storage.py` | Many conversations at once, saved as they finish |
 | `stats.py`, `report.py` | Intervals, tables, checks and answers |
 
-The study was run with an earlier version of this code, at commit [`b8d15d6`](https://github.com/dariasouca/agent-asks-first/tree/b8d15d6). It also had a fifth variant, a guard in the code, which didn't help and was dropped before the final test. How the test was designed, and the rules written before each run: [`DESIGN.md`](DESIGN.md).
+The study was run with an earlier version of this code, at commit [`b8d15d6`](https://github.com/dariasouca/agent-asks-first/tree/b8d15d6). It also had a fifth variant, a guard in the code, which didn't help and was dropped before the final test ([`GUARD.md`](GUARD.md) says why, and what replaced it). How the test was designed, and the rules written before each run: [`DESIGN.md`](DESIGN.md).
 
 MIT license.

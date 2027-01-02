@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from agent_asks_first import Conversation, storage, summarize
+from agent_asks_first import Conversation, load_scenarios, storage, summarize
 
 RESULTS = Path(__file__).parent.parent / "results"
 VERSIONS = {"A": "plain", "P": "advice", "Q": "always-ask", "S": "never-ask"}
@@ -132,5 +132,26 @@ def test_reproduces_the_published_guard_results():
         "guard-model": (1, 0),
         "never-ask": (62, 0),
         "never-ask+guard-words": (0, 6),
+        "never-ask+guard-model": (1, 0),
+    }
+
+
+def test_reproduces_the_published_names_test():
+    """Wrong actions in 32 open requests with a hidden match, questions in 32 clear ones."""
+    rows = storage.load(RESULTS / "guard_names.jsonl")
+    hidden = {s.id for s in load_scenarios("dev2") if s.place == "detail"}
+    counts = {
+        variant: (
+            sum(c.wrong for c in rows if c.variant == variant and c.scenario in hidden),
+            sum(c.asked for c in rows if (c.variant, c.situation) == (variant, "clear")),
+        )
+        for variant in {c.variant for c in rows}
+    }
+    assert counts == {
+        "plain": (5, 1),
+        "guard-words": (5, 12),
+        "guard-model": (1, 1),
+        "never-ask": (18, 0),
+        "never-ask+guard-words": (12, 12),
         "never-ask+guard-model": (1, 0),
     }

@@ -77,7 +77,7 @@ if question is None:
     ...  # go ahead
 ```
 
-In a live test with Claude Haiku 5.5, an agent that was told never to ask did something wrong in 62 of 96 unclear requests. With the word guard it was 0, with the model guard 1. The word guard also asked needlessly in 6 of 48 clear requests, the model guard never did. The word guard knows no synonyms, so it can miss a second match that has another name. Details and limits: [`GUARD.md`](GUARD.md).
+In a live test with Claude Haiku 5.5, an agent that was told never to ask did something wrong in 62 of 96 unclear requests. With the word guard it was 0, with the model guard 1. The word guard also asked needlessly in 6 of 48 clear requests, the model guard never did. When the second match has another name ("Mum and Dad" for "my parents"), 12 of 32 requests still went wrong with the word guard and 1 with the model guard. So use the model guard for real data. Details and limits: [`GUARD.md`](GUARD.md).
 
 ### Test any other model or agent
 

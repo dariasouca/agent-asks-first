@@ -24,7 +24,7 @@ agent-asks-first = "agent_asks_first.cli:main"
 Repository = "https://github.com/dariasouca/agent-asks-first"
 
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/tests", "/results/*_heldout*.csv", "/results/guard_live.jsonl"]
+include = ["/src", "/tests", "/results/*_heldout*.csv", "/results/guard_*.jsonl"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

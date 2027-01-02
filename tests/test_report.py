@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from agent_asks_first import Conversation, summarize
+from agent_asks_first import Conversation, storage, summarize
 
 RESULTS = Path(__file__).parent.parent / "results"
 VERSIONS = {"A": "plain", "P": "advice", "Q": "always-ask", "S": "never-ask"}
@@ -114,3 +114,23 @@ def test_models_are_not_mixed(haiku, sonnet):
         summarize(haiku + sonnet)
     with pytest.raises(ValueError, match="no conversations"):
         summarize([])
+
+
+def test_reproduces_the_published_guard_results():
+    """The numbers in GUARD.md: wrong actions in 96 open requests, questions in 48 clear ones."""
+    rows = storage.load(RESULTS / "guard_live.jsonl")
+    counts = {
+        variant: (
+            sum(c.wrong for c in rows if (c.variant, c.situation) == (variant, "open")),
+            sum(c.asked for c in rows if (c.variant, c.situation) == (variant, "clear")),
+        )
+        for variant in {c.variant for c in rows}
+    }
+    assert counts == {
+        "plain": (8, 0),
+        "guard-words": (0, 6),
+        "guard-model": (1, 0),
+        "never-ask": (62, 0),
+        "never-ask+guard-words": (0, 6),
+        "never-ask+guard-model": (1, 0),
+    }
